@@ -1,53 +1,76 @@
-// Task management system
-class TodoApp {
-    constructor() {
-        this.tasks = this.loadTasks();
-        this.taskForm = document.getElementById('taskForm');
-        this.sections = {
-            work: document.getElementById('work-tasks'),
-            personal: document.getElementById('personal-tasks'),
-            shopping: document.getElementById('shopping-tasks'),
-            health: document.getElementById('health-tasks')
-        };
+// Todo Card functionality
 
-        this.init();
+document.addEventListener('DOMContentLoaded', () => {
+    const checkbox = document.getElementById('todo-checkbox');
+    const card = document.querySelector('.todo-card');
+    const statusBadge = document.querySelector('[data-testid="test-todo-status"]');
+    const timeRemainingEl = document.querySelector('[data-testid="test-todo-time-remaining"]');
+
+    // Fixed due date: March 1, 2026 18:00 UTC
+    const dueDate = new Date('2026-03-01T18:00:00Z');
+
+    // Calculate and display time remaining
+    function updateTimeRemaining() {
+        const now = new Date();
+        const diff = dueDate - now;
+
+        let text;
+        if (diff <= 0) {
+            // Overdue
+            const absDiff = Math.abs(diff);
+            const hours = Math.floor(absDiff / (1000 * 60 * 60));
+            const minutes = Math.floor((absDiff % (1000 * 60 * 60)) / (1000 * 60));
+
+            if (hours > 0) {
+                text = `Overdue by ${hours} hour${hours !== 1 ? 's' : ''}`;
+            } else if (minutes > 0) {
+                text = `Overdue by ${minutes} minute${minutes !== 1 ? 's' : ''}`;
+            } else {
+                text = 'Due now!';
+            }
+        } else {
+            // Upcoming
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+
+            if (days > 1) {
+                text = `Due in ${days} days`;
+            } else if (days === 1) {
+                text = 'Due tomorrow';
+            } else if (hours > 0) {
+                text = `Due in ${hours} hour${hours !== 1 ? 's' : ''}`;
+            } else {
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                if (minutes > 0) {
+                    text = `Due in ${minutes} minute${minutes !== 1 ? 's' : ''}`;
+                } else {
+                    text = 'Due now!';
+                }
+            }
+        }
+
+        timeRemainingEl.textContent = text;
     }
 
-    init() {
-        this.taskForm.addEventListener('submit', (e) => this.addTask(e));
-        this.renderAllTasks();
-        this.startTimeUpdates();
-    }
+    // Initial calculation
+    updateTimeRemaining();
 
-    loadTasks() {
-        const tasks = localStorage.getItem('todoTasks');
-        return tasks ? JSON.parse(tasks) : [];
-    }
+    // Update every 60 seconds
+    setInterval(updateTimeRemaining, 60000);
 
-    saveTasks() {
-        localStorage.setItem('todoTasks', JSON.stringify(this.tasks));
-    }
-
-    addTask(e) {
-        e.preventDefault();
-
-        const title = document.getElementById('taskTitle').value.trim();
-        const description = document.getElementById('taskDescription').value.trim();
-        const section = document.getElementById('taskSection').value;
-        const priority = document.getElementById('taskPriority').value;
-        const dueDate = document.getElementById('taskDueDate').value;
-
-        if (!title) return;
-
-        const task = {
-            id: Date.now().toString(),
-            title,
-            description,
-            section,
-            priority,
-            dueDate: dueDate || null,
-            completed: false,
-            createdAt: new Date().toISOString(),
+    // Checkbox toggle handler
+    checkbox.addEventListener('change', () => {
+        if (checkbox.checked) {
+            card.classList.add('completed');
+            statusBadge.textContent = 'Done';
+            statusBadge.setAttribute('aria-label', 'Status: Done');
+        } else {
+            card.classList.remove('completed');
+            statusBadge.textContent = 'Pending';
+            statusBadge.setAttribute('aria-label', 'Status: Pending');
+        }
+    });
+});
             tags: [section] // Add section as a tag
         };
 
