@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App with Sections</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Todo App</h1>
+        
+        <!-- Add Task Form -->
+        <div class="add-task-form">
+            <h2>Add New Task</h2>
+            <form id="taskForm">
+                <input type="text" id="taskTitle" placeholder="Task title" required>
+                <textarea id="taskDescription" placeholder="Task description"></textarea>
+                <select id="taskSection">
+                    <option value="work">Work</option>
+                    <option value="personal">Personal</option>
+                    <option value="shopping">Shopping</option>
+                    <option value="health">Health</option>
+                </select>
+                <select id="taskPriority">
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                </select>
+                <input type="date" id="taskDueDate">
+                <button type="submit">Add Task</button>
+            </form>
+        </div>
+
+        <!-- Task Sections -->
+        <div class="sections">
+            <div class="section" data-section="work">
+                <h2>Work</h2>
+                <div class="tasks" id="work-tasks"></div>
+            </div>
+            <div class="section" data-section="personal">
+                <h2>Personal</h2>
+                <div class="tasks" id="personal-tasks"></div>
+            </div>
+            <div class="section" data-section="shopping">
+                <h2>Shopping</h2>
+                <div class="tasks" id="shopping-tasks"></div>
+            </div>
+            <div class="section" data-section="health">
+                <h2>Health</h2>
+                <div class="tasks" id="health-tasks"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
